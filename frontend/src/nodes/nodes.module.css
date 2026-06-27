@@ -1,0 +1,148 @@
+/* nodes.module.css */
+
+/* ─── Base Node Shell ─────────────────────────────────────── */
+.node {
+  background: #1e2535;
+  border: 1.5px solid #2e3a52;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0,0,0,0.3);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 12px;
+  color: #c9d1e0;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  overflow: visible;
+  position: relative;
+}
+
+.node:hover {
+  box-shadow: 0 6px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(99, 120, 255, 0.25);
+  border-color: #3d4f72;
+}
+
+/* ─── Node Header ─────────────────────────────────────────── */
+.nodeHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 7px;
+  border-radius: 10px 10px 0 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.header--default  { background: linear-gradient(135deg, #2a3350, #1e2535); }
+.header--input    { background: linear-gradient(135deg, #1a3a5c, #162d47); }
+.header--output   { background: linear-gradient(135deg, #1a3a30, #152e26); }
+.header--llm      { background: linear-gradient(135deg, #3a2060, #2a164a); }
+.header--text     { background: linear-gradient(135deg, #3a2a10, #2a1e0a); }
+.header--filter   { background: linear-gradient(135deg, #1e3040, #162434); }
+.header--transform{ background: linear-gradient(135deg, #1e2f40, #162438); }
+.header--apiCall  { background: linear-gradient(135deg, #2a1e3a, #1e1630); }
+.header--merge    { background: linear-gradient(135deg, #1a3038, #12242c); }
+.header--condition{ background: linear-gradient(135deg, #3a2010, #2e180c); }
+
+.nodeIcon {
+  font-size: 14px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.nodeTitle {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #e8ecf5;
+}
+
+/* ─── Node Body ───────────────────────────────────────────── */
+.nodeBody {
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ─── Field Styles ────────────────────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fieldLabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7a99;
+}
+
+.fieldInput,
+.fieldSelect,
+.fieldTextarea {
+  background: #141a28;
+  border: 1px solid #2e3a52;
+  border-radius: 6px;
+  color: #c9d1e0;
+  font-size: 12px;
+  font-family: inherit;
+  padding: 5px 9px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+  resize: none;
+}
+
+.fieldInput:focus,
+.fieldSelect:focus,
+.fieldTextarea:focus {
+  border-color: #6378ff;
+  box-shadow: 0 0 0 2px rgba(99, 120, 255, 0.18);
+}
+
+.fieldSelect option {
+  background: #1e2535;
+}
+
+.fieldTextarea {
+  min-height: 60px;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+/* ─── Info text inside nodes ──────────────────────────────── */
+.infoText {
+  font-size: 11px;
+  color: #4a5670;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+/* ─── Handles ─────────────────────────────────────────────── */
+.handle {
+  width: 12px !important;
+  height: 12px !important;
+  background: #6378ff !important;
+  border: 2px solid #1e2535 !important;
+  border-radius: 50% !important;
+  transition: background 0.15s ease, transform 0.15s ease !important;
+}
+
+.handle:hover {
+  background: #8fa0ff !important;
+  transform: scale(1.3) !important;
+}
+
+.handleLabel {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 9px;
+  font-weight: 600;
+  color: #4a5670;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
